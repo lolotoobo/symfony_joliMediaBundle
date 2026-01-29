@@ -1,0 +1,60 @@
+joli_media:
+    processors:
+        imagine:
+            driver: gd  # ou 'imagick' si vous l'avez installé
+            options:
+                jpeg_quality: 85
+                png_quality: 80
+                quality: 85
+
+    libraries:
+        default:
+            original:
+                flysystem: default.original.storage
+                url_generator:
+                    path: /media/original/
+                enable_serve_using_php: false
+
+            cache:
+                flysystem: default.cache.storage
+                url_generator:
+                    path: /media/cache/
+                must_store_when_generating_url: true
+
+            enable_auto_webp: true
+
+            variations:
+                small:
+                    transformers:
+                        resize:
+                            width: 150
+                            height: 150
+                            mode: inside
+                            allow_upscale: true
+
+                medium:
+                    transformers:
+                        resize:
+                            width: 600
+                            height: 400
+                            mode: inside
+                            allow_upscale: false
+
+                large:
+                    transformers:
+                        resize:
+                            width: 1200
+                            height: 800
+                            mode: inside
+                            allow_upscale: false
+
+                full_width:
+                    transformers:
+                        resize:
+                            width: 1920
+                            height: 1080
+                            mode: inside
+                            allow_upscale: false
+
+    pre_processors:
+        - JoliCode\MediaBundle\PreProcessor\ExifRemovalPreProcessor

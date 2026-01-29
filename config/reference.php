@@ -1455,6 +1455,341 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     generate_final_classes?: bool|Param, // Default: true
  *     generate_final_entities?: bool|Param, // Default: false
  * }
+ * @psalm-type TwigComponentConfig = array{
+ *     defaults?: array<string, string|array{ // Default: ["__deprecated__use_old_naming_behavior"]
+ *         template_directory?: scalar|Param|null, // Default: "components"
+ *         name_prefix?: scalar|Param|null, // Default: ""
+ *     }>,
+ *     anonymous_template_directory?: scalar|Param|null, // Defaults to `components`
+ *     profiler?: bool|array{ // Enables the profiler for Twig Component
+ *         enabled?: bool|Param, // Default: "%kernel.debug%"
+ *         collect_components?: bool|Param, // Collect components instances // Default: true
+ *     },
+ *     controllers_json?: scalar|Param|null, // Deprecated: The "twig_component.controllers_json" config option is deprecated, and will be removed in 3.0. // Default: null
+ * }
+ * @psalm-type JoliMediaConfig = array{
+ *     default_library?: scalar|Param|null, // Default: null
+ *     libraries?: array<string, array{ // Default: []
+ *         original?: array{
+ *             flysystem: scalar|Param|null, // The Flysystem service id for the original storage.
+ *             enable_serve_using_php?: bool|Param, // If true, the original files may be served using PHP if the web server cannot serve it. This might be useful for private files. // Default: false
+ *             trash_path?: scalar|Param|null, // Path to the trash directory where deleted files are moved. This path is relative to the original storage root and is hidden when listing files using the bridges. // Default: ".trash"
+ *             url_generator?: array{
+ *                 path?: scalar|Param|null, // Default: "/media/original"
+ *                 strategy?: scalar|Param|null, // Default: "folder"
+ *             },
+ *         },
+ *         cache?: array{
+ *             flysystem: scalar|Param|null, // The Flysystem service id for the cache storage.
+ *             must_store_when_generating_url?: bool|Param, // If true, variation files will be generated, if missing, when their URL is generated. // Default: false
+ *             url_generator?: array{
+ *                 path?: scalar|Param|null, // Default: "/media/cache"
+ *                 strategy?: scalar|Param|null, // Default: "folder"
+ *             },
+ *         },
+ *         enable_auto_webp?: bool|Param, // If true, enables automatic generation of WebP variations for the media: the configured variations will all be duplicated in WebP format, in addition to the original format. // Default: false
+ *         pixel_ratios?: list<float|Param>,
+ *         variations?: array<string, array{ // Default: []
+ *             format?: scalar|Param|null,
+ *             enable_auto_webp?: bool|Param, // If true and the format config attribute is not set or different from "webp", enables an additionnal webp version of the variation.
+ *             pixel_ratios?: list<float|Param>,
+ *             transformers?: list<array{ // Default: []
+ *                 type?: scalar|Param|null, // Default: null
+ *                 allow_downscale?: bool|Param, // Default: true
+ *                 allow_upscale?: bool|Param, // Default: true
+ *                 background_color?: scalar|Param|null,
+ *                 crop_position?: scalar|Param|null, // Default: null
+ *                 height?: scalar|Param|null,
+ *                 width?: scalar|Param|null,
+ *                 mode?: scalar|Param|null,
+ *                 position_x?: scalar|Param|null,
+ *                 position_y?: scalar|Param|null,
+ *                 start_x?: scalar|Param|null,
+ *                 start_y?: scalar|Param|null,
+ *             }>,
+ *             post_processors?: array{
+ *                 gifsicle?: bool|array{
+ *                     enabled?: bool|Param, // Enable the gifsicle post-processor // Default: true
+ *                     optimize?: int|Param, // Attempt to shrink the file sizes of GIF animations. Level determines how much optimization is done; higher levels take longer, but may have better results // Default: 3
+ *                     lossy?: int|Param, // Alter image colors to shrink output file size at the cost of artifacts and noise. Lossiness determines how many artifacts are allowed; higher values can result in smaller file sizes, but cause more artifacts // Default: 20
+ *                     colors?: int|Param, // Reduce the number of colors to N // Default: 256
+ *                 },
+ *                 jpegoptim?: bool|array{
+ *                     enabled?: bool|Param, // Enable the jpegoptim post-processor // Default: true
+ *                     strip_all?: bool|Param, // Strip all (Comment & Exif) markers from output file // Default: true
+ *                     progressive?: bool|Param, // Force all output files to be progressive // Default: true
+ *                     max_quality?: int|Param, // Sets the maximum image quality factor // Default: 80
+ *                 },
+ *                 mozjpeg?: bool|array{
+ *                     enabled?: bool|Param, // Enable the mozjpeg post-processor // Default: true
+ *                     optimize?: bool|Param, // Optimize Huffman table // Default: false
+ *                     progressive?: bool|Param, // Create progressive JPEG file // Default: false
+ *                     quality?: int|Param, // Compression quality // Default: 80
+ *                 },
+ *                 oxipng?: bool|array{
+ *                     enabled?: bool|Param, // Enable the oxipng post-processor // Default: true
+ *                     optimization?: int|Param, // Optimization level. A higher level means slower, but better compression // Default: 4
+ *                     strip?: list<"safe"|"all"|Param>,
+ *                     zopfli?: bool|Param, // Use the slower but better compressing Zopfli algorithm // Default: false
+ *                 },
+ *                 pngquant?: bool|array{
+ *                     enabled?: bool|Param, // Enable the pngquant post-processor // Default: true
+ *                     quality?: scalar|Param|null, // Don't save below min, use fewer colors below max // Default: "75-85"
+ *                     speed?: int|Param, // Speed/quality trade-off. 1=slow, 4=default, 11=fast & rough // Default: 4
+ *                 },
+ *             },
+ *             pre_processors?: list<scalar|Param|null>,
+ *             processors?: array{
+ *                 cwebp?: bool|array{
+ *                     enabled?: bool|Param, // Enable the cwebp post-processor // Default: true
+ *                     near_lossless?: array{
+ *                         quality?: int|Param, // Specify the compression factor for RGB channels between 0 and 100 // Default: 40
+ *                         method?: int|Param, // Specify the compression method to use. This parameter controls the trade off between encoding speed and the compressed file size and quality // Default: 6
+ *                         metadata?: list<"none"|"all"|"icc"|"exif"|"xmp"|Param>,
+ *                         near_lossless?: int|Param, // Specify the level of near-lossless image preprocessing // Default: 0
+ *                     },
+ *                     lossy?: array{
+ *                         quality?: int|Param, // Specify the compression factor for RGB channels between 0 and 100 // Default: 75
+ *                         method?: int|Param, // Specify the compression method to use. This parameter controls the trade off between encoding speed and the compressed file size and quality // Default: 6
+ *                         af?: bool|Param, // Turns auto-filter on. This algorithm will spend additional time optimizing the filtering strength to reach a well-balanced quality // Default: true
+ *                         metadata?: list<"none"|"all"|"icc"|"exif"|"xmp"|Param>,
+ *                         pass?: int|Param, // Set a maximum number of passes to use during the dichotomy used by options -size or -psnr // Default: 10
+ *                     },
+ *                 },
+ *                 gif2webp?: bool|array{
+ *                     enabled?: bool|Param, // Enable the gif2webp post-processor // Default: true
+ *                     lossy?: bool|Param, // Encode the image using lossy compression // Default: true
+ *                     min_size?: bool|Param, // Encode image to achieve smallest size. This disables key frame insertion and picks the dispose method resulting in the smallest output for each frame // Default: true
+ *                     metadata?: list<"none"|"all"|"icc"|"xmp"|Param>,
+ *                 },
+ *                 gifsicle?: bool|array{
+ *                     enabled?: bool|Param, // Enable the gifsicle post-processor // Default: true
+ *                     optimize?: int|Param, // Attempt to shrink the file sizes of GIF animations. Level determines how much optimization is done; higher levels take longer, but may have better results // Default: 3
+ *                     lossy?: int|Param, // Alter image colors to shrink output file size at the cost of artifacts and noise. Lossiness determines how many artifacts are allowed; higher values can result in smaller file sizes, but cause more artifacts // Default: 20
+ *                     colors?: int|Param, // Reduce the number of colors to N // Default: 256
+ *                 },
+ *                 imagine?: bool|array{
+ *                     enabled?: bool|Param, // Enable the imagine post-processor // Default: true
+ *                     quality?: int|Param, // Sets the default image compression quality // Default: 80
+ *                     jpeg_quality?: int|Param, // Sets the image compression quality for JPEG images // Default: 80
+ *                     png_quality?: int|Param, // Sets the image compression quality for PNG images // Default: 80
+ *                 },
+ *             },
+ *             voters?: list<array{ // Default: []
+ *                 type: scalar|Param|null,
+ *                 format?: scalar|Param|null,
+ *                 path?: scalar|Param|null,
+ *                 mime_type?: scalar|Param|null,
+ *                 max?: scalar|Param|null,
+ *                 min?: scalar|Param|null,
+ *                 voters?: list<array{ // Default: []
+ *                     type: scalar|Param|null,
+ *                     format?: scalar|Param|null,
+ *                     path?: scalar|Param|null,
+ *                     mime_type?: scalar|Param|null,
+ *                     max?: scalar|Param|null,
+ *                     min?: scalar|Param|null,
+ *                     voters?: list<array{ // Default: []
+ *                         type: scalar|Param|null,
+ *                         format?: scalar|Param|null,
+ *                         path?: scalar|Param|null,
+ *                         mime_type?: scalar|Param|null,
+ *                         max?: scalar|Param|null,
+ *                         min?: scalar|Param|null,
+ *                         voters?: array<mixed>,
+ *                     }>,
+ *                 }>,
+ *             }>,
+ *         }>,
+ *         post_processors?: array{
+ *             gifsicle?: bool|array{
+ *                 enabled?: bool|Param, // Enable the gifsicle post-processor // Default: true
+ *                 optimize?: int|Param, // Attempt to shrink the file sizes of GIF animations. Level determines how much optimization is done; higher levels take longer, but may have better results // Default: 3
+ *                 lossy?: int|Param, // Alter image colors to shrink output file size at the cost of artifacts and noise. Lossiness determines how many artifacts are allowed; higher values can result in smaller file sizes, but cause more artifacts // Default: 20
+ *                 colors?: int|Param, // Reduce the number of colors to N // Default: 256
+ *             },
+ *             jpegoptim?: bool|array{
+ *                 enabled?: bool|Param, // Enable the jpegoptim post-processor // Default: true
+ *                 strip_all?: bool|Param, // Strip all (Comment & Exif) markers from output file // Default: true
+ *                 progressive?: bool|Param, // Force all output files to be progressive // Default: true
+ *                 max_quality?: int|Param, // Sets the maximum image quality factor // Default: 80
+ *             },
+ *             mozjpeg?: bool|array{
+ *                 enabled?: bool|Param, // Enable the mozjpeg post-processor // Default: true
+ *                 optimize?: bool|Param, // Optimize Huffman table // Default: false
+ *                 progressive?: bool|Param, // Create progressive JPEG file // Default: false
+ *                 quality?: int|Param, // Compression quality // Default: 80
+ *             },
+ *             oxipng?: bool|array{
+ *                 enabled?: bool|Param, // Enable the oxipng post-processor // Default: true
+ *                 optimization?: int|Param, // Optimization level. A higher level means slower, but better compression // Default: 4
+ *                 strip?: list<"safe"|"all"|Param>,
+ *                 zopfli?: bool|Param, // Use the slower but better compressing Zopfli algorithm // Default: false
+ *             },
+ *             pngquant?: bool|array{
+ *                 enabled?: bool|Param, // Enable the pngquant post-processor // Default: true
+ *                 quality?: scalar|Param|null, // Don't save below min, use fewer colors below max // Default: "75-85"
+ *                 speed?: int|Param, // Speed/quality trade-off. 1=slow, 4=default, 11=fast & rough // Default: 4
+ *             },
+ *         },
+ *         processors?: array{
+ *             cwebp?: bool|array{
+ *                 enabled?: bool|Param, // Enable the cwebp post-processor // Default: true
+ *                 near_lossless?: array{
+ *                     quality?: int|Param, // Specify the compression factor for RGB channels between 0 and 100 // Default: 40
+ *                     method?: int|Param, // Specify the compression method to use. This parameter controls the trade off between encoding speed and the compressed file size and quality // Default: 6
+ *                     metadata?: list<"none"|"all"|"icc"|"exif"|"xmp"|Param>,
+ *                     near_lossless?: int|Param, // Specify the level of near-lossless image preprocessing // Default: 0
+ *                 },
+ *                 lossy?: array{
+ *                     quality?: int|Param, // Specify the compression factor for RGB channels between 0 and 100 // Default: 75
+ *                     method?: int|Param, // Specify the compression method to use. This parameter controls the trade off between encoding speed and the compressed file size and quality // Default: 6
+ *                     af?: bool|Param, // Turns auto-filter on. This algorithm will spend additional time optimizing the filtering strength to reach a well-balanced quality // Default: true
+ *                     metadata?: list<"none"|"all"|"icc"|"exif"|"xmp"|Param>,
+ *                     pass?: int|Param, // Set a maximum number of passes to use during the dichotomy used by options -size or -psnr // Default: 10
+ *                 },
+ *             },
+ *             gif2webp?: bool|array{
+ *                 enabled?: bool|Param, // Enable the gif2webp post-processor // Default: true
+ *                 lossy?: bool|Param, // Encode the image using lossy compression // Default: true
+ *                 min_size?: bool|Param, // Encode image to achieve smallest size. This disables key frame insertion and picks the dispose method resulting in the smallest output for each frame // Default: true
+ *                 metadata?: list<"none"|"all"|"icc"|"xmp"|Param>,
+ *             },
+ *             gifsicle?: bool|array{
+ *                 enabled?: bool|Param, // Enable the gifsicle post-processor // Default: true
+ *                 optimize?: int|Param, // Attempt to shrink the file sizes of GIF animations. Level determines how much optimization is done; higher levels take longer, but may have better results // Default: 3
+ *                 lossy?: int|Param, // Alter image colors to shrink output file size at the cost of artifacts and noise. Lossiness determines how many artifacts are allowed; higher values can result in smaller file sizes, but cause more artifacts // Default: 20
+ *                 colors?: int|Param, // Reduce the number of colors to N // Default: 256
+ *             },
+ *             imagine?: bool|array{
+ *                 enabled?: bool|Param, // Enable the imagine post-processor // Default: true
+ *                 quality?: int|Param, // Sets the default image compression quality // Default: 80
+ *                 jpeg_quality?: int|Param, // Sets the image compression quality for JPEG images // Default: 80
+ *                 png_quality?: int|Param, // Sets the image compression quality for PNG images // Default: 80
+ *             },
+ *         },
+ *     }>,
+ *     pre_processors?: list<scalar|Param|null>,
+ *     processors?: array{
+ *         cwebp?: array{
+ *             binary?: scalar|Param|null, // Default: "%joli_media.binary.cwebp%"
+ *             identify_binary?: scalar|Param|null, // Default: "%joli_media.binary.identify%"
+ *             options?: bool|array{
+ *                 enabled?: bool|Param, // Enable the cwebp post-processor // Default: true
+ *                 near_lossless?: array{
+ *                     quality?: int|Param, // Specify the compression factor for RGB channels between 0 and 100 // Default: 40
+ *                     method?: int|Param, // Specify the compression method to use. This parameter controls the trade off between encoding speed and the compressed file size and quality // Default: 6
+ *                     metadata?: list<"none"|"all"|"icc"|"exif"|"xmp"|Param>,
+ *                     near_lossless?: int|Param, // Specify the level of near-lossless image preprocessing // Default: 0
+ *                 },
+ *                 lossy?: array{
+ *                     quality?: int|Param, // Specify the compression factor for RGB channels between 0 and 100 // Default: 75
+ *                     method?: int|Param, // Specify the compression method to use. This parameter controls the trade off between encoding speed and the compressed file size and quality // Default: 6
+ *                     af?: bool|Param, // Turns auto-filter on. This algorithm will spend additional time optimizing the filtering strength to reach a well-balanced quality // Default: true
+ *                     metadata?: list<"none"|"all"|"icc"|"exif"|"xmp"|Param>,
+ *                     pass?: int|Param, // Set a maximum number of passes to use during the dichotomy used by options -size or -psnr // Default: 10
+ *                 },
+ *             },
+ *         },
+ *         gif2webp?: array{
+ *             binary?: scalar|Param|null, // Default: "%joli_media.binary.gif2webp%"
+ *             options?: bool|array{
+ *                 enabled?: bool|Param, // Enable the gif2webp post-processor // Default: true
+ *                 lossy?: bool|Param, // Encode the image using lossy compression // Default: true
+ *                 min_size?: bool|Param, // Encode image to achieve smallest size. This disables key frame insertion and picks the dispose method resulting in the smallest output for each frame // Default: true
+ *                 metadata?: list<"none"|"all"|"icc"|"xmp"|Param>,
+ *             },
+ *         },
+ *         gifsicle?: array{
+ *             binary?: scalar|Param|null, // Default: "%joli_media.binary.gifsicle%"
+ *             options?: bool|array{
+ *                 enabled?: bool|Param, // Enable the gifsicle post-processor // Default: true
+ *                 optimize?: int|Param, // Attempt to shrink the file sizes of GIF animations. Level determines how much optimization is done; higher levels take longer, but may have better results // Default: 3
+ *                 lossy?: int|Param, // Alter image colors to shrink output file size at the cost of artifacts and noise. Lossiness determines how many artifacts are allowed; higher values can result in smaller file sizes, but cause more artifacts // Default: 20
+ *                 colors?: int|Param, // Reduce the number of colors to N // Default: 256
+ *             },
+ *         },
+ *         imagine?: array{
+ *             driver?: "gd"|"gmagick"|"imagick"|Param, // The Imagine driver to use for image processing. Available options: "gd", "gmagick", "imagick". // Default: "imagick"
+ *             options?: bool|array{
+ *                 enabled?: bool|Param, // Enable the imagine post-processor // Default: true
+ *                 quality?: int|Param, // Sets the default image compression quality // Default: 80
+ *                 jpeg_quality?: int|Param, // Sets the image compression quality for JPEG images // Default: 80
+ *                 png_quality?: int|Param, // Sets the image compression quality for PNG images // Default: 80
+ *             },
+ *         },
+ *         imagick?: array{ // Deprecated: The "imagick" processor is deprecated, use the "imagine" processor with the "imagick" driver instead.
+ *             options?: bool|array{
+ *                 enabled?: bool|Param, // Enable the imagine post-processor // Default: true
+ *                 quality?: int|Param, // Sets the default image compression quality // Default: 80
+ *                 jpeg_quality?: int|Param, // Sets the image compression quality for JPEG images // Default: 80
+ *                 png_quality?: int|Param, // Sets the image compression quality for PNG images // Default: 80
+ *             },
+ *         },
+ *     },
+ *     post_processors?: array{
+ *         gifsicle?: array{
+ *             binary?: scalar|Param|null, // Default: "%joli_media.binary.gifsicle%"
+ *             options?: bool|array{
+ *                 enabled?: bool|Param, // Enable the gifsicle post-processor // Default: true
+ *                 optimize?: int|Param, // Attempt to shrink the file sizes of GIF animations. Level determines how much optimization is done; higher levels take longer, but may have better results // Default: 3
+ *                 lossy?: int|Param, // Alter image colors to shrink output file size at the cost of artifacts and noise. Lossiness determines how many artifacts are allowed; higher values can result in smaller file sizes, but cause more artifacts // Default: 20
+ *                 colors?: int|Param, // Reduce the number of colors to N // Default: 256
+ *             },
+ *         },
+ *         jpegoptim?: array{
+ *             binary?: scalar|Param|null, // Default: "%joli_media.binary.jpegoptim%"
+ *             options?: bool|array{
+ *                 enabled?: bool|Param, // Enable the jpegoptim post-processor // Default: true
+ *                 strip_all?: bool|Param, // Strip all (Comment & Exif) markers from output file // Default: true
+ *                 progressive?: bool|Param, // Force all output files to be progressive // Default: true
+ *                 max_quality?: int|Param, // Sets the maximum image quality factor // Default: 80
+ *             },
+ *         },
+ *         mozjpeg?: array{
+ *             binary?: scalar|Param|null, // Default: "%joli_media.binary.mozjpeg%"
+ *             options?: bool|array{
+ *                 enabled?: bool|Param, // Enable the mozjpeg post-processor // Default: true
+ *                 optimize?: bool|Param, // Optimize Huffman table // Default: false
+ *                 progressive?: bool|Param, // Create progressive JPEG file // Default: false
+ *                 quality?: int|Param, // Compression quality // Default: 80
+ *             },
+ *         },
+ *         oxipng?: array{
+ *             binary?: scalar|Param|null, // Default: "%joli_media.binary.oxipng%"
+ *             options?: bool|array{
+ *                 enabled?: bool|Param, // Enable the oxipng post-processor // Default: true
+ *                 optimization?: int|Param, // Optimization level. A higher level means slower, but better compression // Default: 4
+ *                 strip?: list<"safe"|"all"|Param>,
+ *                 zopfli?: bool|Param, // Use the slower but better compressing Zopfli algorithm // Default: false
+ *             },
+ *         },
+ *         pngquant?: array{
+ *             binary?: scalar|Param|null, // Default: "%joli_media.binary.pngquant%"
+ *             options?: bool|array{
+ *                 enabled?: bool|Param, // Enable the pngquant post-processor // Default: true
+ *                 quality?: scalar|Param|null, // Don't save below min, use fewer colors below max // Default: "75-85"
+ *                 speed?: int|Param, // Speed/quality trade-off. 1=slow, 4=default, 11=fast & rough // Default: 4
+ *             },
+ *         },
+ *     },
+ * }
+ * @psalm-type FlysystemConfig = array{
+ *     storages?: array<string, array{ // Default: []
+ *         adapter: scalar|Param|null,
+ *         options?: list<mixed>,
+ *         visibility?: scalar|Param|null, // Default: null
+ *         directory_visibility?: scalar|Param|null, // Default: null
+ *         retain_visibility?: bool|Param|null, // Default: null
+ *         case_sensitive?: bool|Param, // Default: true
+ *         disable_asserts?: bool|Param, // Default: false
+ *         public_url?: list<scalar|Param|null>,
+ *         path_normalizer?: scalar|Param|null, // Default: null
+ *         public_url_generator?: scalar|Param|null, // Default: null
+ *         temporary_url_generator?: scalar|Param|null, // Default: null
+ *         read_only?: bool|Param, // Default: false
+ *     }>,
+ * }
  * @psalm-type ConfigType = array{
  *     imports?: ImportsConfig,
  *     parameters?: ParametersConfig,
@@ -1468,6 +1803,9 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     twig_extra?: TwigExtraConfig,
  *     security?: SecurityConfig,
  *     monolog?: MonologConfig,
+ *     twig_component?: TwigComponentConfig,
+ *     joli_media?: JoliMediaConfig,
+ *     flysystem?: FlysystemConfig,
  *     "when@dev"?: array{
  *         imports?: ImportsConfig,
  *         parameters?: ParametersConfig,
@@ -1484,6 +1822,9 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         security?: SecurityConfig,
  *         monolog?: MonologConfig,
  *         maker?: MakerConfig,
+ *         twig_component?: TwigComponentConfig,
+ *         joli_media?: JoliMediaConfig,
+ *         flysystem?: FlysystemConfig,
  *     },
  *     "when@prod"?: array{
  *         imports?: ImportsConfig,
@@ -1498,6 +1839,9 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         twig_extra?: TwigExtraConfig,
  *         security?: SecurityConfig,
  *         monolog?: MonologConfig,
+ *         twig_component?: TwigComponentConfig,
+ *         joli_media?: JoliMediaConfig,
+ *         flysystem?: FlysystemConfig,
  *     },
  *     "when@test"?: array{
  *         imports?: ImportsConfig,
@@ -1513,6 +1857,9 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         twig_extra?: TwigExtraConfig,
  *         security?: SecurityConfig,
  *         monolog?: MonologConfig,
+ *         twig_component?: TwigComponentConfig,
+ *         joli_media?: JoliMediaConfig,
+ *         flysystem?: FlysystemConfig,
  *     },
  *     ...<string, ExtensionType|array{ // extra keys must follow the when@%env% pattern or match an extension alias
  *         imports?: ImportsConfig,
